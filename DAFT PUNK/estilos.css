@@ -1,0 +1,413 @@
+/* -------------------- IMPORTANTE: TIPOGRAFÍA -------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* -------------------- RESET BÁSICO -------------------- */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', Arial, sans-serif; /* tipografía Montserrat */
+  color: #fff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background-color: #000;
+}
+
+/* -------------------- PÁGINA DE INICIO -------------------- */
+#inicio {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+#bgVideo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.4);
+}
+
+#inicio h1 {
+  font-size: 4rem;
+  color: #00ffff;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* -------------------- FLECHA SCROLL -------------------- */
+#arrowScroll {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  color: #ff0000;
+  cursor: pointer;
+  z-index: 10;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,20%,50%,80%,100% { transform: translate(-50%,0); }
+  40% { transform: translate(-50%,-15px); }
+  60% { transform: translate(-50%,-7px); }
+}
+
+/* -------------------- TIMELINE -------------------- */
+.timeline { width: 100%; }
+
+/* -------------------- EVENTOS GENERALES -------------------- */
+.event {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(0.8) translateY(100px);
+  transition: transform 1s ease, opacity 1s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.event::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+  backdrop-filter: blur(3px);
+}
+
+.event .content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.event h1, .event h2 {
+  font-size: 3rem;
+  color: #00ffff;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.event p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* -------------------- BOTONES Y ONDAS -------------------- */
+.play-btn, #alivePlayBtn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff0000;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 3;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.play-btn:hover, #alivePlayBtn:hover { background-color: #ff8e77; }
+
+.soundwave {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.soundwave span {
+  display: block;
+  width: 6px;
+  height: 20px;
+  background: #ff0000;
+  border-radius: 3px;
+  animation: wave 1s infinite;
+}
+
+.soundwave span:nth-child(2) { animation-delay: 0.2s; }
+.soundwave span:nth-child(3) { animation-delay: 0.4s; }
+.soundwave span:nth-child(4) { animation-delay: 0.6s; }
+.soundwave span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes wave {
+  0%,100% { height: 20px; }
+  50% { height: 60px; }
+}
+
+/* -------------------- CARRUSELES -------------------- */
+.carousel-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  gap: 20px;
+  padding: 0 10px;
+}
+
+.carousel-item {
+  flex: 0 0 calc(100% / 2.5);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.carousel-item:hover { transform: scale(1.05); }
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.left-btn { left: 5px; }
+.right-btn { right: 5px; }
+.carousel-btn:hover { background-color: rgba(255,255,255,0.6); }
+
+.carousel-text {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  color: #ffffff;
+  text-align: center;
+  min-height: 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* -------------------- HOMEWORK -------------------- */
+.event.homework {
+  margin-bottom: 100px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.event.homework::before { display: none; }
+
+.event.homework .left-side {
+  flex: 1;
+  background-image: url('img/6.webp');
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+}
+
+.event.homework .right-side {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  height: 100%;
+}
+
+.event.homework .right-side::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+/* -------------------- DISCOVERY -------------------- */
+.event.discovery {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  padding: 0 50px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.discovery-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 50%;
+  max-width: 600px;
+  z-index: 3;
+  margin-right: 50px;
+}
+
+.discovery-content {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+#discoveryVideo {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.discovery-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.scroll-container {
+  display: flex;
+  flex-direction: column;
+  animation: scrollImages 15s linear infinite;
+}
+
+.scroll-container img {
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  font-family: 'Montserrat', sans-serif;
+}
+
+@keyframes scrollImages {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* -------------------- ALIVE -------------------- */
+.event.alive {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100vh;
+  padding: 0 50px;
+  background: black;
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.alive-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: calc(50% - 30px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0;
+  z-index: 2;
+}
+
+.alive-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.3s ease;
+}
+
+.alive-left img:hover { transform: scale(1.05); }
+
+.alive-container {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 50%;
+  max-width: 600px;
+  margin-left: auto;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.alive-content { text-align: center; color: #fff; }
+
+/* Video principal */
+#aliveVideo {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Contenedor de los videos de despedida */
+.video-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.video-item {
+  flex: 1 1 300px;
+  max-width: 350px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.video-item video {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>La Vida de Daft Punk</title>
+ <link rel="stylesheet" href="estilos.css">
+ <style>
+   /* --- SOLO estilos para Discovery --- */
+   .discovery-right {
+     height: 500px; /* más grande */
+     overflow: hidden;
+     position: relative;
+   }
+
+   .scroll-container {
+     display: flex;
+     flex-direction: column;
+     animation: scrollImages 15s linear infinite;
+   }
+
+   .scroll-container img {
+     width: 100%;
+     height: auto;
+     margin-bottom: 20px;
+     border-radius: 12px;
+     box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+   }
+
+   @keyframes scrollImages {
+     0% { transform: translateY(0); }
+     100% { transform: translateY(-50%); } /* usamos 50% porque duplicamos imágenes */
+   }
+ </style>
+</head>
+<body>
+
+ <!-- Página de inicio con video -->
+ <section id="inicio">
+  <video autoplay muted loop playsinline id="bgVideo">
+    <source src="img/Interstella.mp4" type="video/mp4">
+    Tu navegador no soporta videos HTML5.
+  </video>
+  <div class="overlay">
+    <h1>LA VIDA DE DAFT PUNK</h1>
+  </div>
+</section>
+
+<script>
+  const bgVideo = document.getElementById("bgVideo");
+
+  // Espera a que el video esté listo para reproducirse
+  bgVideo.addEventListener('loadedmetadata', () => {
+    bgVideo.currentTime = 5; // inicia desde el segundo 5
+    bgVideo.play();
+  });
+</script>
+
+
+ <!-- Flecha fija -->
+ <div id="arrowScroll">&#x25BC;</div>
+
+ <!-- Timeline -->
+ <div class="timeline" id="timeline">
+
+   <!-- 1993 - Inicio -->
+   <div class="event" style="background-image: url('img/1.jpg');">
+     <div class="content">
+       <h1>1993 - Inicio</h1>
+       <p>Thomas y Guy-Manuel se conocieron en 1987 en París. En 1992 formaron la banda Darlin’, cuya disolución dio nacimiento a Daft Punk.</p>
+
+       <!-- Carrusel -->
+       <div class="carousel-container">
+         <button class="carousel-btn left-btn">&#10094;</button>
+         <div class="carousel">
+           <div class="carousel-item" data-text="De Darlin’ a la electrónica. Darlin’ fue la primera banda de Thomas Bangalter y Guy-Manuel de Homem-Christo (antes de formar Daft Punk), junto con Laurent Brancowitz, quien después se uniría a la banda francesa Phoenix. Era un grupo de rock alternativo/indie con influencias de The Beach Boys (de hecho, el nombre “Darlin’” viene de una canción de ellos).">
+             <img src="img/002.jpg" alt="">
+           </div>
+           <div class="carousel-item" data-text="Daft Punk obtuvo su nombre de una reseña sarcástica en la revista Melody Maker, que describió a su primera banda de rock, Darlin’, como “a daft punky thrash. En lugar de sentirse insultados, Thomas Bangalter y Guy-Manuel de Homem-Christo adoraron cómo sonaba la frase y decidieron adoptarla como nombre cuando hicieron la transición del rock indie a la música electrónica.">
+             <img src="img/101.jpg" alt="">
+           </div>
+           <div class="carousel-item" data-text="Primeros sintetizadores 🎹 Roland TB-303: uno de los primeros que usaron. Es un sintetizador de bajos muy asociado con el acid house. Su sonido resonante y filtrado les permitió crear líneas de bajo hipnóticas y repetitivas">
+             <img src="img/104.png" alt="">
+           </div>
+           <div class="carousel-item" data-text="Nacimiento del estilo Daft Punk. La foto es de mediados de los 90, cuando ya eran Daft Punk pero todavía no habían definido su estética definitiva. Usaban máscaras de plástico baratas, con expresiones exageradas pintadas (cejas gruesas, labios rojos), para ocultar parcialmente sus rostros en sesiones de fotos y entrevistas.La idea era jugar con el anonimato y con la imagen de artistas que no necesitaban mostrarse como “estrellas de rock”, sino que dejaban que la música hablara por sí sola.">
+             <img src="img/003.jpg" alt="">
+           </div>
+         </div>
+         <button class="carousel-btn right-btn">&#10095;</button>
+         <div class="carousel-text"></div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 1997 - Homework -->
+   <div class="event homework">
+     <div class="left-side"></div>
+     <div class="right-side">
+       <div class="content">
+         <h1>1997 - "Homework"</h1>
+         <p>En 1997, Daft Punk lanzó "Homework", su álbum debut, que se convirtió rápidamente en un hito del movimiento French House y marcó un antes y un después en la música electrónica mundial. El disco reflejaba la energía cruda y experimental de la escena underground de París de mediados de los 90. A diferencia de otros álbumes de la época, "Homework" no seguía un patrón comercial rígido; mezclaba house, techno, funk y elementos de acid house con un enfoque minimalista y repetitivo que invitaba a la pista de baile. Homework también destacó por su enfoque DIY: la producción era casera y experimental, con uso intensivo de samplers, sintetizadores analógicos y técnicas de secuenciación que lograban un sonido distintivo, crudo pero perfectamente pulido para los clubs.</p>
+
+         <div class="btn-container">
+           <button class="play-btn" data-audio="audio/Around the World.mp3">▶ Reproducir "Around the World"</button>
+           <div class="soundwave" style="display:none;">
+             <span></span><span></span><span></span><span></span><span></span>
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+
+   <!-- 2001 - Discovery -->
+   <section class="event discovery">
+     <div class="discovery-left">
+       <div class="discovery-content" style="display:flex; flex-direction:column; justify-content:center; height:100%;">
+         <h1>2001 - "Discovery"</h1>
+         <p>En 2001, Daft Punk lanzó "Discovery". Para acompañar este álbum, en 2003 lanzaron Interstella 5555: The 5tory of the 5ecret 5tar 5ystem, un proyecto audiovisual que funciona como el “álbum visual” de "Discovery"</p>
+         <button class="play-btn" id="discoveryPlayBtn">▶ Reproducir</button>
+         
+         <video id="discoveryVideo" loop style="margin-top:20px; display:none; width:100%;">
+           <source src="img/Inter.mp4" type="video/mp4">
+           Tu navegador no soporta video HTML5.
+         </video>
+       </div>
+     </div>
+     
+     <div class="discovery-right">
+       <div class="scroll-container">
+         <img src="img/0001.webp" alt="">
+         <img src="img/0002.jpg" alt="">
+         <img src="img/0003.jpg" alt="">
+         <img src="img/0004.jpg" alt="">
+         <!-- duplicadas para loop infinito -->
+         <img src="img/0001.webp" alt="">
+         <img src="img/0002.jpg" alt="">
+         <img src="img/0003.jpg" alt="">
+         <img src="img/0004.jpg" alt="">
+       </div>
+     </div>
+   </section>
+
+   <!-- 2007 - Alive -->
+   <div class="event alive">
+     <div class="alive-left">
+       <img src="img/90.jpg" alt="">
+       <img src="img/91.jpg" alt="">
+       <img src="img/93.webp" alt="">
+       <img src="img/94.png" alt="">
+       <img src="img/95.jpg" alt="">
+       <img src="img/96.webp" alt="">
+     </div>
+  
+     <div class="alive-container">
+       <div class="alive-content">
+         <h1>2007 - "Alive"</h1>
+         <p>En 2007, Daft Punk lanzó "Alive", un álbum en vivo que capturó la energía y el virtuosismo de sus presentaciones en directo durante la gira de promoción de Human After All. Con su icónica pirámide de luces y visuales sincronizados, transformaron sus conciertos en experiencias místicas y casi rituales, donde la música electrónica se convertía en un espectáculo audiovisual envolvente.</p>
+         <button id="alivePlayBtn">▶ Reproducir</button>
+       </div>
+       <video id="aliveVideo" loop>
+         <source src="img/aliveconcert.mp4" type="video/mp4">
+         Tu navegador no soporta video HTML5.
+       </video>
+     </div>
+   </div>
+  
+   <!-- 2013-2021 - Despedida -->
+   <div class="event despedida" style="background-image: url('img/8.webp');">
+    <div class="content">
+      <h1>Gloria final y despedida (2013 - 2021)</h1>
+      <p>Entre 2013 y 2021, Daft Punk vivió su etapa final, marcada por lanzamientos icónicos y el cierre de su carrera como dúo. En 2013, publicaron "Random Access Memories", un álbum que combinaba la sofisticación de la música disco, funk y electrónica con producción analógica de alto nivel. De este disco surgió “Get Lucky”, un fenómeno global que los consolidó como artistas capaces de conectar con audiencias masivas sin perder su identidad experimental.</p>
+  
+      <div class="video-container">
+        <div class="video-item">
+          <video id="despedidaVideo1" width="320" height="180" controls>
+            <source src="img/grammys.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-item">
+          <video id="despedidaVideo2" width="320" height="180" controls>
+            <source src="img/Getlucky.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ </div> <!-- fin timeline -->
+
+ <audio id="audioPlayer"></audio>
+ <script src="index.js"></script>
+ <script>
+   // Script para Discovery
+   const discoveryBtn = document.getElementById("discoveryPlayBtn");
+   const discoveryVideo = document.getElementById("discoveryVideo");
+
+   discoveryBtn.addEventListener("click", () => {
+     discoveryVideo.style.display = "block";
+     discoveryVideo.play();
+   });
+ </script>
+</body>
+</html>
